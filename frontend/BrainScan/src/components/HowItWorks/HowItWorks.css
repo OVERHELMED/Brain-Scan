@@ -1,0 +1,114 @@
+/* ============================================
+   How It Works Section Styles
+   ============================================ */
+
+.howitworks-section {
+  padding: var(--gap-2xl) 0;
+  animation: fadeInUp 0.6s ease 0.4s forwards;
+  opacity: 0;
+}
+
+.howitworks-wrapper {
+  background: linear-gradient(135deg, var(--primary-light), #F0F8FF);
+  border-radius: var(--radius-xl);
+  padding: var(--gap-2xl) var(--gap-xl);
+}
+
+.howitworks-title {
+  text-align: center;
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-semibold);
+  color: var(--text-primary);
+  margin-bottom: var(--gap-xs);
+}
+
+.howitworks-subtitle {
+  text-align: center;
+  font-size: var(--fs-body);
+  color: var(--text-secondary);
+  margin-bottom: 40px;
+}
+
+.howitworks-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gap-xl);
+  position: relative;
+}
+
+/* Connector line between steps */
+.howitworks-grid::before {
+  content: '';
+  position: absolute;
+  top: 56px;
+  left: calc(16.66% + 20px);
+  right: calc(16.66% + 20px);
+  height: 2px;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  opacity: 0.3;
+  z-index: 0;
+}
+
+.howitworks-card {
+  background: var(--card-bg);
+  padding: var(--gap-xl);
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.step-number {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-circle);
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--fs-small);
+  font-weight: var(--fw-bold);
+  margin: 0 auto var(--gap-md);
+}
+
+.step-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-lg);
+  background: var(--primary-light);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto var(--gap-md);
+}
+
+.step-title {
+  font-size: 18px;
+  font-weight: var(--fw-semibold);
+  color: var(--text-primary);
+  margin-bottom: var(--gap-sm);
+}
+
+.step-desc {
+  font-size: var(--fs-small);
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .howitworks-grid {
+    grid-template-columns: 1fr;
+    max-width: 400px;
+    margin: 0 auto;
+  }
+
+  .howitworks-grid::before {
+    display: none;
+  }
+
+  .howitworks-wrapper {
+    padding: var(--gap-xl) var(--gap-md);
+  }
+}
