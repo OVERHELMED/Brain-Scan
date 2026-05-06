@@ -1,0 +1,18 @@
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.env
+.git/
+.DS_Store
+# Ignore all secrets and credentials
+*.json
+firebase/serviceAccount.json
+
+# Keep 'training' because it contains model.py
+# Keep 'checkpoints' for the weights
+# Ignore large/unnecessary folders
+dataset/
+reports/
+.vscode/
+.idea/

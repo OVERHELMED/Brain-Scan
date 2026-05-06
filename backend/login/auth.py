@@ -5,15 +5,37 @@ import datetime
 from fastapi import HTTPException, Security
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
+import json
+
 # Initialize Firebase Admin SDK
-# Path to your service account key file
-SERVICE_ACCOUNT_PATH = os.path.join(os.path.dirname(__file__), "..", "firebase", "serviceAccount.json")
+FIREBASE_SERVICE_ACCOUNT = os.getenv("FIREBASE_SERVICE_ACCOUNT")
 
 if not firebase_admin._apps:
-    cred = credentials.Certificate(SERVICE_ACCOUNT_PATH)
-    firebase_admin.initialize_app(cred, {
-        'storageBucket': 'brainscan-97ad4.firebasestorage.app'
-    })
+    if FIREBASE_SERVICE_ACCOUNT:
+        # Load from environment variable (JSON string)
+        try:
+            service_account_info = json.loads(FIREBASE_SERVICE_ACCOUNT)
+            cred = credentials.Certificate(service_account_info)
+            print("Firebase initialized using environment variable.")
+        except Exception as e:
+            print(f"Error parsing FIREBASE_SERVICE_ACCOUNT env var: {e}")
+            # Fallback to file if env var parsing fails
+            SERVICE_ACCOUNT_PATH = os.path.join(os.path.dirname(__file__), "..", "firebase", "serviceAccount.json")
+            cred = credentials.Certificate(SERVICE_ACCOUNT_PATH)
+    else:
+        # Fallback to local file
+        SERVICE_ACCOUNT_PATH = os.path.join(os.path.dirname(__file__), "..", "firebase", "serviceAccount.json")
+        if os.path.exists(SERVICE_ACCOUNT_PATH):
+            cred = credentials.Certificate(SERVICE_ACCOUNT_PATH)
+            print(f"Firebase initialized using local file: {SERVICE_ACCOUNT_PATH}")
+        else:
+            print("Error: No Firebase credentials found (env var or local file).")
+            cred = None
+
+    if cred:
+        firebase_admin.initialize_app(cred, {
+            'storageBucket': 'brainscan-97ad4.firebasestorage.app'
+        })
 
 db = firestore.client()
 
